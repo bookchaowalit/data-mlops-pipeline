@@ -8,7 +8,7 @@ Prometheus/Grafana config ของ MLOps อยู่ใน `homelab` (พร�
 
 ## Reviewer walkthrough
 
-Run from the repository root with Python 3; nothing to install. Use one shell for all steps,
+Run from the repository root with Python 3.9 or later; nothing to install. Use one shell for all steps,
 because later steps read files that earlier ones wrote to `$out`:
 
 ```bash
@@ -45,8 +45,12 @@ as `unversioned-fixture`; only `pipeline.py` (step 6) links the release to the d
 
 [`evaluate.py`](infra/scripts/mlops/evaluate.py) scores the saved predictions against the
 thresholds in the manifest and checks the model digest and dataset lineage. By default it reads the
-checked-in [release manifest](infra/mlops/model-release.json), whose lineage is recorded; add
-`--manifest "$out/release/model-release.json"` to check the model from step 2.
+checked-in [release manifest](infra/mlops/model-release.json), which references a dataset manifest.
+
+Partial: lineage is checked only when the release references a dataset manifest. You can add
+`--manifest "$out/release/model-release.json"` to evaluate the model from step 2, but that release
+has no such reference, so its `dataset_lineage` check reports a pass without verifying anything.
+For a new release with verified lineage, use the pipeline run in step 6.
 
 ```bash
 python3 infra/scripts/mlops/evaluate.py
