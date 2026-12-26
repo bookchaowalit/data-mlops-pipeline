@@ -8,7 +8,7 @@ Prometheus/Grafana config ของ MLOps อยู่ใน `homelab` (พร�
 
 ## Reviewer walkthrough
 
-Run from the repository root with Python 3.9 or later; nothing to install. Use one shell for all steps,
+Run from the repository root with Python 3.10 or later; nothing to install. Use one shell for all steps,
 because later steps read files that earlier ones wrote to `$out`:
 
 ```bash
