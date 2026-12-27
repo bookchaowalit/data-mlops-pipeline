@@ -203,9 +203,8 @@ def evaluate_manifest(
     }
     gate_passed = all(checks.values())
 
-    promotion = (
-        manifest.get("promotion") if isinstance(manifest.get("promotion"), dict) else {}
-    )
+    recorded = manifest.get("promotion")
+    promotion: dict[str, Any] = recorded if isinstance(recorded, dict) else {}
     human_approval_id = promotion.get("human_approval_id")
     production_evidence = promotion.get("production_evidence")
     human_approval_present = bool(
