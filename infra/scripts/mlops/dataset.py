@@ -69,7 +69,7 @@ def _source_files(source: Path) -> list[Path]:
 
 def _read_parquet(path: Path) -> list[dict[str, Any]]:
     try:
-        from pyarrow import parquet  # type: ignore
+        from pyarrow import parquet
     except ImportError as exc:
         raise DatasetContractError(
             "Parquet dataset reads require PyArrow; install "
